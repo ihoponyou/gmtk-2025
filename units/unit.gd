@@ -1,11 +1,6 @@
 extends Node2D
 class_name Unit
 
-enum Team {
-	PLAYER,
-	ENEMY
-}
-
 enum UnitType {
 	PEON,
 	WIZ,
@@ -46,7 +41,7 @@ static var their_fort: Unit
 		cell = value
 		position = cell * Game.CELL_SIZE_PX
 @export var type := UnitType.PEON
-@export var team := Team.PLAYER
+@export var team := TeamManager.Team.PLAYER
 
 @export var _hit_sound: AudioStreamPlayer
 @export var _death_sound: AudioStreamPlayer
@@ -64,7 +59,7 @@ func take_turn():
 	if enemy != null:
 		enemy.health.damage(_damage)
 		return
-	var direction := Vector2i(0, 1 if team == Unit.Team.ENEMY else -1)
+	var direction := Vector2i(0, 1 if team == TeamManager.Team.ENEMY else -1)
 	for unit in get_tree().get_nodes_in_group("unit"):
 		if unit.cell == cell + direction:
 			return
@@ -87,11 +82,11 @@ func _find_enemy_unit_in_front() -> Unit:
 
 func _ready() -> void:
 	if type == UnitType.FORT:
-		if team == Unit.Team.PLAYER:
+		if team == TeamManager.Team.PLAYER:
 			our_fort = self
 		else:
 			their_fort = self
-		health.position = Vector2(-64, 40 if (team == Team.PLAYER) else -16)
+		health.position = Vector2(-64, 40 if (team == TeamManager.Team.PLAYER) else -16)
 		health.scale.x = 5
 	_sprite.texture = UNIT_TYPE_TO_TEXTURE[type]
 	health.amount_changed.connect(_on_health_changed)

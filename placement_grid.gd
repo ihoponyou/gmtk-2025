@@ -10,6 +10,7 @@ var last_tile_atlas_coords: Vector2i = -Vector2i.ONE
 var last_tile_map_pos: Vector2i = Vector2i.ZERO
 var should_replace := false
 
+@export var team_manager: TeamManager
 @export var _unit_selector: UnitSelector
 @export var _preview: Sprite2D
 
@@ -18,7 +19,7 @@ func _ready() -> void:
 	_unit_selector.selected_type_changed.connect(_on_selected_unit_type_changed)
 
 func _process(delta: float) -> void:
-	if not TurnManager.is_player_turn():
+	if not team_manager.is_player_turn():
 		_preview.visible = false
 		return
 	

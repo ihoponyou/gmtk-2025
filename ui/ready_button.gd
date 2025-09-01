@@ -2,6 +2,7 @@ extends Button
 
 @export var timer: Timer
 @export var fast_toggle: CheckButton
+@export var turn_manager: TurnManager
 
 var _fast_mode := false
 
@@ -12,14 +13,14 @@ func _ready() -> void:
 
 func _pressed() -> void:
 	$AudioStreamPlayer.play()
-	TurnManager.process_turn()
+	turn_manager.process_turn()
 	
-	if TurnManager.current_team != Unit.Team.PLAYER:
+	if not turn_manager.is_player_turn():
 		disabled = true
 		
 		if not _fast_mode:
 			timer.start()
 			await timer.timeout
-		TurnManager.process_turn()
+		turn_manager.process_turn()
 		
 		disabled = false

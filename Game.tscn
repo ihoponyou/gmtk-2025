@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://dgoki8v3186fo"]
+[gd_scene load_steps=21 format=4 uid="uid://dgoki8v3186fo"]
 
 [ext_resource type="Script" uid="uid://4posqybdysmv" path="res://game.gd" id="1_3mrqo"]
 [ext_resource type="TileSet" uid="uid://nfmr2vv1srsv" path="res://tile_set.tres" id="1_r0x5m"]
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://bv2xmnffhdjp6" path="res://units/Unit.tscn" id="10_yhmtn"]
 [ext_resource type="PackedScene" uid="uid://byf4k4njcoxwi" path="res://ui/MainMenu.tscn" id="11_yhmtn"]
 [ext_resource type="Script" uid="uid://b2cwd61irew2w" path="res://placement_grid.gd" id="12_gwjdr"]
+[ext_resource type="Script" uid="uid://b7ocjkifk4sv1" path="res://units/team_manager.gd" id="14_qjyg3"]
+[ext_resource type="Script" uid="uid://b1jwkp02wdjul" path="res://units/turn_manager.gd" id="15_elkpi"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7jktm"]
 font = ExtResource("5_gwjdr")
@@ -32,8 +34,10 @@ pressed = true
 [sub_resource type="Shortcut" id="Shortcut_r0x5m"]
 events = [SubResource("InputEventAction_r0x5m")]
 
-[node name="Game" type="Node2D"]
+[node name="Game" type="Node2D" node_paths=PackedStringArray("team_manager", "turn_manager")]
 script = ExtResource("1_3mrqo")
+team_manager = NodePath("TeamManager")
+turn_manager = NodePath("TurnManager")
 metadata/_edit_vertical_guides_ = [351.0]
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
@@ -54,11 +58,13 @@ tile_map_data = PackedByteArray("AAAEAAkAAQAJAAcAAAAVAAQAAQAIAAcAAAAJAAIAAQAFAAQ
 tile_set = ExtResource("1_r0x5m")
 collision_enabled = false
 
-[node name="TurnIndicators" type="Node" parent="." node_paths=PackedStringArray("team_label", "arrow", "turn_label")]
+[node name="TurnIndicators" type="Node" parent="." node_paths=PackedStringArray("team_label", "arrow", "turn_label", "team_manager", "turn_manager")]
 script = ExtResource("3_joorw")
 team_label = NodePath("Control/TeamLabel")
 arrow = NodePath("ArrowIndicator")
 turn_label = NodePath("Control/TurnLabel")
+team_manager = NodePath("../TeamManager")
+turn_manager = NodePath("../TurnManager")
 
 [node name="ArrowIndicator" type="AnimatedSprite2D" parent="TurnIndicators"]
 scale = Vector2(8, 8)
@@ -99,7 +105,7 @@ offset_bottom = 169.0
 theme = ExtResource("5_yhmtn")
 text = "<>"
 
-[node name="ReadyButton" type="Button" parent="." node_paths=PackedStringArray("timer", "fast_toggle")]
+[node name="ReadyButton" type="Button" parent="." node_paths=PackedStringArray("timer", "fast_toggle", "turn_manager")]
 offset_left = 570.0
 offset_top = 618.0
 offset_right = 698.0
@@ -111,6 +117,7 @@ text = "READY"
 script = ExtResource("5_yx171")
 timer = NodePath("Timer")
 fast_toggle = NodePath("FastToggle")
+turn_manager = NodePath("../TurnManager")
 
 [node name="Timer" type="Timer" parent="ReadyButton"]
 wait_time = 0.5
@@ -159,12 +166,13 @@ alignment = 1
 stream = ExtResource("10_lvtmh")
 volume_db = -14.857
 
-[node name="PlacementGrid" type="TileMapLayer" parent="." node_paths=PackedStringArray("_unit_selector", "_preview")]
+[node name="PlacementGrid" type="TileMapLayer" parent="." node_paths=PackedStringArray("team_manager", "_unit_selector", "_preview")]
 position = Vector2(352, 800)
 scale = Vector2(4, 4)
 tile_map_data = PackedByteArray("AAABAAQAAQAEAAQAAAAAAAMAAQAEAAQAAAABAAIAAQAEAAQAACADAAQAAQAEAAQAABAEAAMAAQAEAAQAABABAAAAAQAEAAQAABAAAAEAAQAEAAQAAAACAAEAAQAEAAQAAAACAAMAAQAEAAQAAAADAAIAAQAEAAQAAAAEAAEAAQAEAAQAAAADAAAAAQAEAAQAAAA=")
 tile_set = ExtResource("1_r0x5m")
 script = ExtResource("12_gwjdr")
+team_manager = NodePath("../TeamManager")
 _unit_selector = NodePath("../UnitSelector")
 _preview = NodePath("../Preview")
 
@@ -195,6 +203,13 @@ _amount = 50.0
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="MainMenu" parent="CanvasLayer" instance=ExtResource("11_yhmtn")]
+
+[node name="TeamManager" type="Node" parent="."]
+script = ExtResource("14_qjyg3")
+
+[node name="TurnManager" type="Node" parent="." node_paths=PackedStringArray("team_manager")]
+script = ExtResource("15_elkpi")
+team_manager = NodePath("../TeamManager")
 
 [editable path="US"]
 [editable path="THEM"]
