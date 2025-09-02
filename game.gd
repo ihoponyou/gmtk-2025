@@ -11,8 +11,6 @@ const CELL_SIZE_PX := TEXTURE_SIZE_PX * DISPLAY_SCALE
 func _ready() -> void:
 	%US.health.amount_changed.connect(_on_our_health_changed)
 	
-	# FIXME: also chopped
-	team_manager.current_team = TeamManager.Team.PLAYER
 	turn_manager.current_turn = 0
 
 func _on_our_health_changed(amount: int):

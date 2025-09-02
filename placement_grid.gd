@@ -1,3 +1,4 @@
+class_name PlacementGrid
 extends TileMapLayer
 
 const UNIT := preload("res://units/Unit.tscn")
@@ -13,6 +14,10 @@ var should_replace := false
 @export var team_manager: TeamManager
 @export var _unit_selector: UnitSelector
 @export var _preview: Sprite2D
+
+func toggle(on: bool):
+	set_process(on)
+	_preview.visible = on
 
 func _ready() -> void:
 	_on_selected_unit_type_changed(_unit_selector.selected_type)
@@ -38,11 +43,15 @@ func _process(delta: float) -> void:
 		for unit in get_tree().get_nodes_in_group("unit"):
 			if unit.cell == global_cell_pos:
 				return
-		var unit := UNIT.instantiate()
-		unit.type = _unit_selector.selected_type
-		unit.load_type()
-		unit.cell = global_cell_pos
-		get_tree().current_scene.add_child(unit)
+		_spawn_unit(_unit_selector.selected_type, global_cell_pos)
+
+func _spawn_unit(type: Unit.UnitType, grid_pos: Vector2i) -> Unit:
+	var unit := UNIT.instantiate()
+	unit.type = type
+	unit.load_type()
+	unit.cell = grid_pos
+	get_tree().current_scene.add_child(unit)
+	return unit
 
 func _on_selected_unit_type_changed(unit_type: Unit.UnitType):
 	_preview.texture = Unit.UNIT_TYPE_TO_TEXTURE[unit_type]

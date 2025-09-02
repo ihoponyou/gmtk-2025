@@ -41,7 +41,6 @@ static var their_fort: Unit
 		cell = value
 		position = cell * Game.CELL_SIZE_PX
 @export var type := UnitType.PEON
-@export var team := TeamManager.Team.PLAYER
 
 @export var _hit_sound: AudioStreamPlayer
 @export var _death_sound: AudioStreamPlayer
@@ -59,11 +58,14 @@ func take_turn():
 	if enemy != null:
 		enemy.health.damage(_damage)
 		return
-	var direction := Vector2i(0, 1 if team == TeamManager.Team.ENEMY else -1)
+	var direction := Vector2i(0, 1 )#if team == TeamManager.Team.ENEMY else -1)
 	for unit in get_tree().get_nodes_in_group("unit"):
 		if unit.cell == cell + direction:
 			return
 	cell += direction
+
+func flip_health_bar(top: bool) -> void:
+	health.position = Vector2(-64, 40 if top else -16)
 
 func is_in_range(unit: Unit) -> bool:
 	var distance = (unit.cell - cell).length()
@@ -86,7 +88,6 @@ func _ready() -> void:
 			our_fort = self
 		else:
 			their_fort = self
-		health.position = Vector2(-64, 40 if (team == TeamManager.Team.PLAYER) else -16)
 		health.scale.x = 5
 	_sprite.texture = UNIT_TYPE_TO_TEXTURE[type]
 	health.amount_changed.connect(_on_health_changed)

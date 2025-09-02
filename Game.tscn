@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://dgoki8v3186fo"]
+[gd_scene load_steps=22 format=4 uid="uid://dgoki8v3186fo"]
 
 [ext_resource type="Script" uid="uid://4posqybdysmv" path="res://game.gd" id="1_3mrqo"]
 [ext_resource type="TileSet" uid="uid://nfmr2vv1srsv" path="res://tile_set.tres" id="1_r0x5m"]
@@ -14,7 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://byf4k4njcoxwi" path="res://ui/MainMenu.tscn" id="11_yhmtn"]
 [ext_resource type="Script" uid="uid://b2cwd61irew2w" path="res://placement_grid.gd" id="12_gwjdr"]
 [ext_resource type="Script" uid="uid://b7ocjkifk4sv1" path="res://units/team_manager.gd" id="14_qjyg3"]
-[ext_resource type="Script" uid="uid://b1jwkp02wdjul" path="res://units/turn_manager.gd" id="15_elkpi"]
+[ext_resource type="Script" uid="uid://d27t07neqhawe" path="res://units/team.gd" id="15_elkpi"]
+[ext_resource type="Script" uid="uid://b1jwkp02wdjul" path="res://units/turn_manager.gd" id="15_qjyg3"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7jktm"]
 font = ExtResource("5_gwjdr")
@@ -184,6 +185,7 @@ unique_name_in_owner = true
 position = Vector2(416, 160)
 cell = Vector2i(13, 30)
 type = 2
+team = null
 
 [node name="Health" parent="US" index="1"]
 _max_amount = 50.0
@@ -204,11 +206,17 @@ _amount = 50.0
 
 [node name="MainMenu" parent="CanvasLayer" instance=ExtResource("11_yhmtn")]
 
-[node name="TeamManager" type="Node" parent="."]
+[node name="TeamManager" type="Node" parent="." node_paths=PackedStringArray("player_team")]
 script = ExtResource("14_qjyg3")
+player_team = NodePath("PlayerTeam")
+
+[node name="PlayerTeam" type="Node" parent="TeamManager"]
+script = ExtResource("15_elkpi")
+team_name = &"US"
+metadata/_custom_type_script = "uid://d27t07neqhawe"
 
 [node name="TurnManager" type="Node" parent="." node_paths=PackedStringArray("team_manager")]
-script = ExtResource("15_elkpi")
+script = ExtResource("15_qjyg3")
 team_manager = NodePath("../TeamManager")
 
 [editable path="US"]

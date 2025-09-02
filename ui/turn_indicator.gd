@@ -12,11 +12,6 @@ const TEAM_TO_POS: Dictionary[TeamManager.Team, Vector2] = {
 	TeamManager.Team.ENEMY: Vector2(Game.CELL_SIZE_PX * 18.5, Game.CELL_SIZE_PX * 10.5),
 }
 
-const TEAM_TO_TEXT: Dictionary[TeamManager.Team, String] = {
-	TeamManager.Team.PLAYER: "US",
-	TeamManager.Team.ENEMY: "THEM",
-}
-
 const TEAM_TO_ARROW_ROTATION: Dictionary[TeamManager.Team, float] = {
 	TeamManager.Team.PLAYER: deg_to_rad(135.0),
 	TeamManager.Team.ENEMY: deg_to_rad(-135.0),
@@ -29,8 +24,8 @@ func _ready() -> void:
 	turn_manager.turn_changed.connect(_on_turn_changed)
 	arrow.play()
 
-func _on_team_changed(team: TeamManager.Team):
-	team_label.text = TEAM_TO_TEXT[team]
+func _on_team_changed(team: Team):
+	team_label.text = team.team_name
 	arrow.position = TEAM_TO_POS[team]
 	arrow.rotation = TEAM_TO_ARROW_ROTATION[team]
 
